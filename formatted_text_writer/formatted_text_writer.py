@@ -3,7 +3,7 @@ import re
 import tkinter as tk
 from typing import Literal, Any
 from tkinter import filedialog, messagebox
-from str_to_type_parser import parse_fundamental_or_dict_or_tuple
+from formatted_text_writer.str_to_type_parser import parse_fundamental_or_dict_or_tuple
 from interactive_displays.text_popup_window import (
     setup_text_popup_window,
     create_popup_window_toplevel,

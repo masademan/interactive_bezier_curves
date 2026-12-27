@@ -1,6 +1,9 @@
 # Parameters
 m ?= Default message from Makefile commit
 
+help_guide_writer:
+	@py -m formatted_text_writer.formatted_text_writer
+
 commit:
 	@echo "Commiting changes..."
 	@git add .
@@ -15,4 +18,4 @@ pull:
 	@git pull origin main
 
 
-.PHONY: commit push pull
+.PHONY: help_guide_writer commit push pull
