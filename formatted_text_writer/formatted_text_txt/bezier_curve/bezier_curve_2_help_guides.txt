@@ -1,6 +1,7 @@
 TEXT_CONTENT_OF_bezier_curve_2_help_guides.txt:
 """
-[H1][H1/]
+[H1]Help guides[H1/]
+
 """
 
 
