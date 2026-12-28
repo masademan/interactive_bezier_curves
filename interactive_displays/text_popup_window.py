@@ -35,6 +35,7 @@ def setup_text_popup_window(
     text_area = tk.Text(
         window,
         undo=undo,
+        # autoseparators=False,
         font=font,
         wrap=tk.WORD,
         yscrollcommand=scrollbar.set,

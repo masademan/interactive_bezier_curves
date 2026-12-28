@@ -150,7 +150,8 @@ class FormattedTextWriter:
         self.saved_text_progress = True
         self.text_file_path = None
         self.change_num_list = [0] * 3
-        self.doing_shortcut = False
+        self.shortcut_count = 0
+        self.pressing_key = False
 
         # Setting up the main writing area
         self.root.config(bg="white")
@@ -207,6 +208,7 @@ class FormattedTextWriter:
         self.clear_text_button.config(command=lambda: self.clear_and_update(self.text_text_area))
         self.bind_text_box_stuff(self.text_text_area)
         self.text_text_area.config(state="normal")
+        self.text_text_area.bind("<KeyPress>", lambda event: self.updated_text_area(idx=0, mode="press", char_pressed=event.char, keysym=event.keysym))
         self.text_text_area.bind("<KeyRelease>", lambda _event: self.updated_text_area(idx=0))
 
         self.root.bind("<Control-Key-1>", lambda _event: self.load_text())
@@ -287,6 +289,9 @@ class FormattedTextWriter:
         self.clear_tags_button.config(command=lambda: self.clear_and_update(self.tags_text_area))
         self.bind_text_box_stuff(self.tags_text_area)
         self.tags_text_area.config(state="normal")
+        self.tags_text_area.bind(
+            "<KeyPress>", lambda event: self.updated_text_area(idx=1, update_preview=False, mode="press", char_pressed=event.char, keysym=event.keysym)
+        )
         self.tags_text_area.bind("<KeyRelease>", lambda _event: self.updated_text_area(idx=1, update_preview=False))
 
         self.tags_window.bind("<Control-Key-1>", lambda _event: self.clear_and_update(self.tags_text_area))
@@ -360,6 +365,9 @@ class FormattedTextWriter:
         self.clear_codes_button.config(command=lambda: self.clear_and_update(self.codes_text_area))
         self.bind_text_box_stuff(self.codes_text_area)
         self.codes_text_area.config(state="normal")
+        self.codes_text_area.bind(
+            "<KeyPress>", lambda event: self.updated_text_area(idx=2, update_preview=False, mode="press", char_pressed=event.char, keysym=event.keysym)
+        )
         self.codes_text_area.bind("<KeyRelease>", lambda _event: self.updated_text_area(idx=2, update_preview=False))
 
         self.codes_window.bind("<Control-Key-1>", lambda _event: self.clear_and_update(self.codes_text_area))
@@ -509,19 +517,23 @@ class FormattedTextWriter:
 
     def load_presets(self):
         last_important_view_idx = self.current_important_view
+
         if self.get_text_area_content(self.tags_text_area).strip() != "":
             response = messagebox.askyesnocancel(
                 "Loading presets",
                 "Do you want to replace the tags you have with presets?\nPress yes to replace, press no to add the presets to what you have, and press cancel to cancel the action",
             )
             if response == True:
+                self.tags_text_area.edit_separator()
                 clear_text_area(self.tags_text_area)
             elif response == False:
+                self.tags_text_area.edit_separator()
                 append_to_text_area(self.tags_text_area, "\n\n")
             else:
                 self.focus_on_window_with_idx(last_important_view_idx)
                 return
         else:
+            self.tags_text_area.edit_separator()
             clear_text_area(self.tags_text_area)
 
         append_to_text_area(self.tags_text_area, PRESET_TAGS)
@@ -1357,7 +1369,13 @@ class FormattedTextWriter:
         self.root.update()
 
     def updated_text_area(
-        self, idx: int | None = None, text_area: tk.Text | None = None, update_preview: bool = True
+        self,
+        idx: int | None = None,
+        text_area: tk.Text | None = None,
+        update_preview: bool = True,
+        mode: Literal["press", "release"] = "release",
+        char_pressed: str | None = None,
+        keysym: str | None = None,
     ) -> None:
         if idx is None and text_area is None:
             raise ValueError("Both idx and text_area can't be None at the same time, only one can be None at a time")
@@ -1373,18 +1391,36 @@ class FormattedTextWriter:
         if idx is None:
             idx = self.text_area_list.index(text_area)
 
-        if prev_text_content_list[idx].get() == self.get_text_area_content(self.text_area_list[idx]):
+        if mode == "release":
+            self.pressing_key = False
+
+        if self.shortcut_count > 0:
+            print("A")
+            self.shortcut_count -= 1
             return
 
-        if self.doing_shortcut:
-            self.doing_shortcut = False
+        # Check if Ctrl or Alt is pressed
+        if mode == "press" and keysym != None:
+            if keysym in {"Control_L", "Control_R", "Alt_L", "Alt_R"}:
+                print("B")
+                return
+
+        if prev_text_content_list[idx].get() == self.get_text_area_content(self.text_area_list[idx]) and not char_pressed:
+            print("C")
             return
 
-        self.change_num_list[idx] = max(0, self.change_num_list[idx] + 1)
-        self.add_asterisk_to_window_idx(idx)
-        self.saved_text_progress = False
+        if mode == "release":
+            self.change_num_list[idx] = max(0, self.change_num_list[idx] + 1)
+            self.add_asterisk_to_window_idx(idx)
+            self.saved_text_progress = False
+            self.pressing_key = False
+            print("release")
+        if not self.pressing_key and mode == "press":
+            print("press")
+            self.text_area_list[idx].edit_separator()
+            self.pressing_key = True
 
-        if update_preview:
+        if update_preview and mode == "release":
             self.root.after_idle(self.update_preview)
 
     def add_asterisk_to_window_idx(self, idx: int) -> None:
@@ -1570,6 +1606,7 @@ class FormattedTextWriter:
             text_area.yview_scroll(-2, "units")
 
     def clear_and_update(self, text_area: tk.Text) -> None:
+        text_area.edit_separator()
         clear_text_area(text_area)
         self.updated_text_area(text_area=text_area)
 
@@ -1609,11 +1646,17 @@ class FormattedTextWriter:
 
     # AI generated
     def text_box_undo(self, event: tk.Event) -> str:
-        self.doing_shortcut = True
-        
+        self.shortcut_count = 2
+
+        undo_successful = True
+        try:
+            event.widget.edit_undo()
+        except tk.TclError:
+            undo_successful = False
+
         window_idx = self.window_idx_by_name(event.widget.winfo_toplevel().title())
 
-        if window_idx != None:
+        if window_idx != None and undo_successful:
             self.change_num_list[window_idx] -= 1
 
             if self.change_num_list[window_idx] == 0:
@@ -1622,23 +1665,22 @@ class FormattedTextWriter:
             else:
                 self.add_asterisk_to_window_idx(window_idx)
                 self.saved_text_progress = False
-                 
-            # self.change_num_list[window_idx] -= 1
-
-        try:
-            event.widget.edit_undo()
-        except tk.TclError:
-            pass
 
         return "break"
 
     # AI generated
     def text_box_redo(self, event: tk.Event) -> str:
-        self.doing_shortcut = True
-        
+        self.shortcut_count = 0
+
+        redo_successful = True
+        try:
+            event.widget.edit_redo()
+        except tk.TclError:
+            redo_successful = False
+
         window_idx = self.window_idx_by_name(event.widget.winfo_toplevel().title())
 
-        if window_idx != None:
+        if window_idx != None and redo_successful:
             self.change_num_list[window_idx] += 1
 
             if self.change_num_list[window_idx] == 0:
@@ -1647,13 +1689,6 @@ class FormattedTextWriter:
             else:
                 self.add_asterisk_to_window_idx(window_idx)
                 self.saved_text_progress = False
-                 
-            # self.change_num_list[window_idx] -= 1
-
-        try:
-            event.widget.edit_redo()
-        except tk.TclError:
-            pass
 
         return "break"
 
