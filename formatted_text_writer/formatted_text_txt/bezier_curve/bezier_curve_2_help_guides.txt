@@ -1,7 +1,7 @@
 TEXT_CONTENT_OF_bezier_curve_2_help_guides.txt:
 """
-[H1]Help guides[H1/]
-
+[H1]Windows[H1/]
+You can select which topic you want help from in the drop down menu in the "Help" section
 """
 
 

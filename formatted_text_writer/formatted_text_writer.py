@@ -638,6 +638,7 @@ class FormattedTextWriter:
 
     def save_text(self, save_as: bool = False) -> None:
         last_important_view_idx = self.current_important_view
+        self.change_num_list = [0] * len(self.change_num_list)
 
         if self.text_file_path is None or save_as:
             file_path = filedialog.asksaveasfilename(
@@ -1382,7 +1383,6 @@ class FormattedTextWriter:
         self.change_num_list[idx] = max(0, self.change_num_list[idx] + 1)
         self.add_asterisk_to_window_idx(idx)
         self.saved_text_progress = False
-        print("A")
 
         if update_preview:
             self.root.after_idle(self.update_preview)
