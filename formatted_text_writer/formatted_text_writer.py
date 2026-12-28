@@ -619,10 +619,11 @@ class FormattedTextWriter:
         self.update_preview()
         self.saved_text_progress = True
         self.text_file_path = file_path
+        self.change_num_list = [0] * len(self.change_num_list)
+        self.doing_shortcut = True
 
-        for window in self.window_list:
-            if window.title().endswith("*"):
-                window.title(window.title()[:-1])
+        for window_idx in range(len(self.window_list)):
+            self.remove_asterisk_from_window_idx(window_idx)
 
         self.preview_text_area.yview("1.0")
 
@@ -1406,11 +1407,10 @@ class FormattedTextWriter:
 
             if self.doing_shortcut:
                 self.doing_shortcut = False
-                return
-            
-            self.change_num_list[idx] = max(0, self.change_num_list[idx] + 1)
-            self.add_asterisk_to_window_idx(idx)
-            self.saved_text_progress = False
+            else:
+                self.change_num_list[idx] = max(0, self.change_num_list[idx] + 1)
+                self.add_asterisk_to_window_idx(idx)
+                self.saved_text_progress = False
         if not self.pressing_key and mode == "press":
             self.text_area_list[idx].edit_separator()
             self.pressing_key = True
@@ -2093,6 +2093,9 @@ class FormattedTextWriter:
             self.add_asterisk_to_window_idx(window_idx)
             self.saved_text_progress = False
 
+            if window_idx == 0:
+                self.root.after_idle(self.update_preview)
+
         return "break"
 
     # AI generated
@@ -2161,6 +2164,9 @@ class FormattedTextWriter:
             self.change_num_list[window_idx] = max(0, self.change_num_list[window_idx] + 1)
             self.add_asterisk_to_window_idx(window_idx)
             self.saved_text_progress = False
+
+            if window_idx == 0:
+                self.root.after_idle(self.update_preview)
             
         return "break"
 

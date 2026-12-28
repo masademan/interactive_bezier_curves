@@ -17,5 +17,9 @@ pull:
 	@echo "Pulling from main branch..."
 	@git pull origin main
 
+count:
+	@cloc main.py bezier_curve/*.py formatted_text_writer/*.py help_guide/*.py \
+		interactive_displays/*.py tkinter_text_renderer/*.py utils/*.py
 
-.PHONY: help_guide_writer commit push pull
+
+.PHONY: help_guide_writer commit push pull count
