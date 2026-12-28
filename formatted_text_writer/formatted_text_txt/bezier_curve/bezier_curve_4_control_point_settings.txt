@@ -1,16 +1,64 @@
-TEXT_CONTENT_OF_bezier_curve_control_4_point_settings.txt:
+TEXT_CONTENT_OF_bezier_curve_4_control_point_settings.txt:
+"""
+[H1]Control point settings[H1/]
+These settings can be found on the right hand side of the program under the title [BOLD]Control point settings[BOLD/].
+These are some properties of the control points, like how they look, how many there are, showing where they are, and the controls for moving them.
+
+[H1]Visual settings[H1/]
+[H2]Number inputs[H2/]
+For the number inputs, you can use the little arrows on the side, or type in a number and press the submit button under the input.
+
+The number input labeled "Num control points" controls how many control points are used for the Bezier curve.
+
+The number input labeled "Control point radius" controls the size of the circles that represent the control points. A bigger number means the dots get bigger, and a smaller number means the dots get smaller.
+
+[H2]Checkboxes[H2/]
+The checkbox labeled "Show control points" toggles the visibility of the control points (unsurprisingly)
+
+The checkbox labeled "Show lines between control points" toggles the visibility of the lines connecting the control points in order (there is an order to them, so the lines are useful to see what the order is)
+
+[H2]Button[H2/]
+The button labeled "Show all control point positions" opens a new window showing the coordinates of the control points for the Bezier curve.
+        (More info in the next help guide)
+
+[H1]Control settings[H1/]
+Clicking the button labeled "Randomize control point positions" places each control point somewhere random in the viewable area of the grid.
+
+The dropdown menu labeled "Snapping interval" controls by which fraction the control point snaps to when dragging it with left click while holding the control key down. (Default is 1/2, meaning the point snaps at every 1/2 square)
+
+The number input labeled "Shift amount" works like the other number inputs mentioned before. This one controls how much a control point is shifted when it's selected (right clicked) and moved using arrow keys. (Default is 0.25, so selecting a point and using the arrow keys moves that point by 0.25 = 1/4 of a grid square)
 """
 
+
+TAG_CONTENT_OF_bezier_curve_4_control_point_settings.txt:
+"""
+SUBSCRIPT = {
+font: (Arial, 8),
+offset: -3,
+}
+
+H1 = { font: (Arial, 15, bold) }
+
+H2 = { font: (Arial, 13, bold) }
+
+HYPERLINK = {
+foreground: blue,
+underline: True,
+}
+
+UNDERLINE = { underline: True }
+
+STRIKETHROUGH = { overstrike: True }
+
+BOLD = { font: (Arial, 11, bold) }
+
+ITALIC = { font: (Arial, 11, italic) }
+
+RED = { foreground: red }
 """
 
 
-TAG_CONTENT_OF_bezier_curve_control_4_point_settings.txt:
-"""
-
-"""
-
-
-CODE_CONTENT_OF_bezier_curve_control_4_point_settings.txt:
+CODE_CONTENT_OF_bezier_curve_4_control_point_settings.txt:
 """
 
 """

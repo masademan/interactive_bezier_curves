@@ -1,9 +1,17 @@
 TEXT_CONTENT_OF_bezier_curve_2_help_guides.txt:
 """
-[H1]Help window[H1/]
+[H1]Help guides[H1/]
+The help guides are found at the bottom of the controls on the right hand side of the program in the section labeled [BOLD]Help[BOLD/].
 You can select which topic you want help from in the drop down menu in the "Help" section which is by default on the "Quick Start" option.
+Then you open that option by clicking the button that says "Open guide".
 
-[H1][H1/]
+[H1]Content[H1/]
+The content of the help window is information about the subject (indicated by the selection in the drop down menu and in the title of the window).
+Like the "Quick Start" guide helps you quickly use the program without too much hassle.
+
+[H1]Navigation[H1/]
+If the help guide is long enough, you have to scroll to see everything.
+At the bottom of every help guide, there are 1 or 2 buttons that you can click to go to the next or previous help guide! It shows the name of the help guide you would go to if you clicked that button.
 """
 
 

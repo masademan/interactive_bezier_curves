@@ -1,12 +1,46 @@
 TEXT_CONTENT_OF_bezier_curve_3_grid_settings.txt:
 """
+[H1]Grid settings[H1/]
+These are settings for the grid in the background.
+They are found at the top of the controls section on the right hand side of the program in the section labeled [BOLD]Grid settings[BOLD/].
 
+[H1]Checkboxes[H1/]
+The checkboxes toggle the visibility of each piece in the name respectively.
+The "Show grid" checkbox toggles the light gray grid in the background.
+The "Show axes" checkbox toggles the thick black vertical and horizontal lines that are the axes.
+The "Show coords" checkbox toggles text in the bottom right that shows the coordinates of the mouse in the grid.
+
+[H1]Grid cell size[H1/]
+This controls how big each 1x1 square in the grid is.
+Increasing this number effectiely "zooms in" on the center of the grid, and decreasing it "zooms out".
 """
 
 
 TAG_CONTENT_OF_bezier_curve_3_grid_settings.txt:
 """
+SUBSCRIPT = {
+font: (Arial, 8),
+offset: -3,
+}
 
+H1 = { font: (Arial, 15, bold) }
+
+H2 = { font: (Arial, 13, bold) }
+
+HYPERLINK = {
+foreground: blue,
+underline: True,
+}
+
+UNDERLINE = { underline: True }
+
+STRIKETHROUGH = { overstrike: True }
+
+BOLD = { font: (Arial, 11, bold) }
+
+ITALIC = { font: (Arial, 11, italic) }
+
+RED = { foreground: red }
 """
 
 
