@@ -1,12 +1,63 @@
 TEXT_CONTENT_OF_bezier_curve_6_bezier_curve_settings.txt:
 """
+[H1]Bezier curve settings[H1/]
+These settings can be found on the right hand side of the program under the section labeled [BOLD]Bezier curve settings[BOLD/]
 
+These settings only affect how the Bezier curve looks.
+
+[H1]Curve settings[H1/]
+[H2]Number inputs[H2/]
+For the number inputs, you can use the little arrows on the side, or type in a number and press the submit button under the input.
+
+The input labeled "Curve resolution" controls how many small line segments make up the curve. A bigger number results in a smoother looking and more accurate curve, and a smaller number makes the curve look more jagged and it's less accurate.
+
+The input labeled "Curve linewidth" controls how wide the curve is. A bigger number makes the curve [BOLD]THICCER[BOLD/], and a smaller number make the curve thinner.
+
+[H2]Checkbox[H2/]
+The only checkbox for the Bezier curve is the one labeled "Show Bezier curve", which unsurprisingly, toggles the visibility of the curve.
+Crazy, I know.
+
+[H1]Sampled points settings[H1/]
+The curve is actually made by sampling points along the curve, and using straight lines to connect the sampled points. These settings are for the sampled points.
+
+[H2]Number inputs[H2/]
+In case you forgot, here's how to use the number inputs again.
+For the number inputs, you can use the little arrows on the side, or type in a number and press the submit button under the input.
+
+The input labeled "Sample point radius" controls the radius of the sampled points (when visible, checkbox setting mentioned later).
+This number acts just like the one for the control point radius. Bigger number means bigger sampled point, smaller number means smaller sampled point.
+
+[H2]Checkbox[H2/]
+The only checkbox for the sampled points is the one labeled "Show sampled points", which again, surprise, toggles the visibility of the sampled points.
+These sampled points are shown using circles with the size dictated by the previously mentioned "Sample point radius" number input.
 """
 
 
 TAG_CONTENT_OF_bezier_curve_6_bezier_curve_settings.txt:
 """
+SUBSCRIPT = {
+font: (Arial, 8),
+offset: -3,
+}
 
+H1 = { font: (Arial, 15, bold) }
+
+H2 = { font: (Arial, 13, bold) }
+
+HYPERLINK = {
+foreground: blue,
+underline: True,
+}
+
+UNDERLINE = { underline: True }
+
+STRIKETHROUGH = { overstrike: True }
+
+BOLD = { font: (Arial, 11, bold) }
+
+ITALIC = { font: (Arial, 11, italic) }
+
+RED = { foreground: red }
 """
 
 

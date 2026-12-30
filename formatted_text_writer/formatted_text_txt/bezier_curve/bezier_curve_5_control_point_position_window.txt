@@ -1,6 +1,19 @@
 TEXT_CONTENT_OF_bezier_curve_5_control_point_position_window.txt:
 """
-[H1][H1/]
+[H1]Control point position window[H1/]
+This window is to give you the coordinates of the control points to 2 decimal places.
+It is shown in 2 forms.
+
+One has each point with its own line with this notation:
+P[SUBSCRIPT]i[SUBSCRIPT/] = (x, y)
+
+P[SUBSCRIPT]i[SUBSCRIPT/] is the point where i is the i-th control point, and the (x, y) are the coordinates.
+
+The other form is a list of the coordinates in parentheses. It's basically the same as the prior form, but as a list and without the P[SUBSCRIPT]i[SUBSCRIPT/].
+
+[H1]Opening it[H1/]
+As mentioned in the prior help guide, the button to open this window is in the section labeled [BOLD]Control point settings[BOLD/], and this button is labeled "Show all control point positions".
+Very conveniently named as you are aware.
 """
 
 

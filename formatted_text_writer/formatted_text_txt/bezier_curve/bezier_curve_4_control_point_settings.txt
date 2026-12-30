@@ -19,7 +19,7 @@ The checkbox labeled "Show lines between control points" toggles the visibility 
 
 [H2]Button[H2/]
 The button labeled "Show all control point positions" opens a new window showing the coordinates of the control points for the Bezier curve.
-        (More info in the next help guide)
+(More info in the next help guide)
 
 [H1]Control settings[H1/]
 Clicking the button labeled "Randomize control point positions" places each control point somewhere random in the viewable area of the grid.
