@@ -8,7 +8,6 @@ HELP_SECTIONS = [
     "Control point position window",
     "Bezier curve settings",
     "Controls",
-    "Shortcuts",
     "Usage",
 ]
 
@@ -48,11 +47,6 @@ HELP_GUIDE_SELECTION: dict[str, dict[Literal["text", "tags", "codes"], str | dic
     },
     "Controls": {
         "text": """[H1]Controls[H1/]\nThis help guide will list how to control the program along with some shortcuts to make using the program easier.\n\n[H1]Control points[H1/]\nThere are 2 ways to move the control points.\n\nFirst, you can left-click and drag each point to move it to a new location.\nHolding shift while dragging a point makes it so that you\'re only moving it along a straight vertical or horizontal line.\nHolding control while dragging a point makes it snap to a fraction of the grid squares given by the "Snapping interval" dropdown menu (reference the "Control point settings" help guide).\nHolding both control and shift while dragging does both effects at once.\n\nSecond, you can right-click a point to select it turning that point orange. Then while it\'s selected (orange instead of red), you can use the arrow keys to move it by an amount dictated by the "Shift amount" number input (reference the "Control point settings" help guide).\nYou can deselect a point by left or right clicking into the background grid (not over any points).\nYou can switch your selection to a different point by directly right-clicking on the new point instead of deselecting the current point and selecting the new one.\n\n[H1]Shortcuts[H1/]\n[H2]All windows[H2/]\nEscape\t\t- Closes the help window, the control point position window, or the main window\nCtrl + W\t\t- Closes the help window, the control point position window, or the main window\nCtrl + Shift + W\t\t- Closes all the windows, completely shutting down the program\n\n[H2]Main window[H2/]\nCtrl + R\t\t- Resets all the settings to the defaults\n\n[H2]All number inputs[H2/]\nEnter\t\t- The same as pressing the "Submit" button""",
-    },
-    "Shortcuts": {
-        "text": """""",
-        "tags": {},
-        "codes": {},
     },
     "Usage": {
         "text": """""",

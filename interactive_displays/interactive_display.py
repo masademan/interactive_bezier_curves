@@ -433,7 +433,7 @@ class BezierGUI:
         #   Curve resolution
         self.curve_resolution = 5
         self.resolution_var, self.resolution_spinbox, self.resolution_confirm = create_number_input(
-            self.right_bezier_settings_frame, "Curve resolution", 1, 300, font_size=11, command=self.set_curve_resolution
+            self.right_bezier_settings_frame, "Curve resolution", 1, 1000, font_size=11, command=self.set_curve_resolution
         )
         self.resolution_var.set(self.curve_resolution)
 
