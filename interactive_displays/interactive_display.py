@@ -141,7 +141,9 @@ class BezierGUI:
         self.root.minsize(1320, 1015)
 
         self.root.bind("<Control-w>", self.quit)
-        self.root.bind("<Control-W>", self.full_quit)
+        self.root.bind("<Control-W>", self.quit)
+        self.root.bind("<Control-Shift-w>", self.full_quit)
+        self.root.bind("<Control-Shift-W>", self.full_quit)
         self.root.bind("<Escape>", self.quit)
 
         self.root.bind("<Control-r>", self.reset)

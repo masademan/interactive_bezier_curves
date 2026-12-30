@@ -19,8 +19,10 @@ def create_popup_window_toplevel(
     popup_window.protocol("WM_DELETE_WINDOW", quit_func)
 
     popup_window.bind("<Control-w>", quit_func)
+    popup_window.bind("<Control-W>", quit_func)
     if full_quit_func is not None:
-        popup_window.bind("<Control-W>", full_quit_func)
+        popup_window.bind("<Control-Shift-w>", full_quit_func)
+        popup_window.bind("<Control-Shift-W>", full_quit_func)
     popup_window.bind("<Escape>", quit_func)
 
     return popup_window

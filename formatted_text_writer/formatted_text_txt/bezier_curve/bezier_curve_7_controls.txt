@@ -1,12 +1,59 @@
 TEXT_CONTENT_OF_bezier_curve_7_controls.txt:
 """
+[H1]Controls[H1/]
+This help guide will list how to control the program along with some shortcuts to make using the program easier.
 
+[H1]Control points[H1/]
+There are 2 ways to move the control points.
+
+First, you can left-click and drag each point to move it to a new location.
+Holding shift while dragging a point makes it so that you're only moving it along a straight vertical or horizontal line.
+Holding control while dragging a point makes it snap to a fraction of the grid squares given by the "Snapping interval" dropdown menu (reference the "Control point settings" help guide).
+Holding both control and shift while dragging does both effects at once.
+
+Second, you can right-click a point to select it turning that point orange. Then while it's selected (orange instead of red), you can use the arrow keys to move it by an amount dictated by the "Shift amount" number input (reference the "Control point settings" help guide).
+You can deselect a point by left or right clicking into the background grid (not over any points).
+You can switch your selection to a different point by directly right-clicking on the new point instead of deselecting the current point and selecting the new one.
+
+[H1]Shortcuts[H1/]
+[H2]All windows[H2/]
+Escape		- Closes the help window, the control point position window, or the main window
+Ctrl + W		- Closes the help window, the control point position window, or the main window
+Ctrl + Shift + W		- Closes all the windows, completely shutting down the program
+
+[H2]Main window[H2/]
+Ctrl + R		- Resets all the settings to the defaults
+
+[H2]All number inputs[H2/]
+Enter		- The same as pressing the "Submit" button
 """
 
 
 TAG_CONTENT_OF_bezier_curve_7_controls.txt:
 """
+SUBSCRIPT = {
+font: (Arial, 8),
+offset: -3,
+}
 
+H1 = { font: (Arial, 15, bold) }
+
+H2 = { font: (Arial, 13, bold) }
+
+HYPERLINK = {
+foreground: blue,
+underline: True,
+}
+
+UNDERLINE = { underline: True }
+
+STRIKETHROUGH = { overstrike: True }
+
+BOLD = { font: (Arial, 11, bold) }
+
+ITALIC = { font: (Arial, 11, italic) }
+
+RED = { foreground: red }
 """
 
 
