@@ -1,7 +1,25 @@
 TEXT_CONTENT_OF_bezier_curve_8_usage.txt:
 """
 [H1]Usage[H1/]
+Use this program to mess around with Bezier curves! Nothing much to say
+Make cool looking stuff and have fun with it!
 
+Also feel free to use the code to learn how I built this (hopefully I made it easy enough to navigate :P)
+
+[H1]Reason for making[H1/]
+This program was mainly for me to mess around with Tkinter and Bezier curves, which was quite a fun challenge!
+
+Just like my other projects, it did snowball into quite a bit of a bigger project than I anticipated (the interactive Bezier curves originally being still images, the help guide meant to be extremely simple, etc.)
+In the end, after lots of work, I'm extremely happy with what I've built and learned from this project! I'd definitely say it was worth making this and spending time on it.
+
+Hopefully you get to enjoy what my hard work made with limited AI assistance! This idea was 100% human original
+
+[SECRET]
+hehehehehe, if you found this, good job!
+you get a secret award of nothing since i'm a broke student as of writing this :/
+check out my other project! hopefully you'll enjoy those other ones as well as this one!
+peace out
+[SECRET/]
 """
 
 
@@ -30,6 +48,8 @@ BOLD = { font: (Arial, 11, bold) }
 ITALIC = { font: (Arial, 11, italic) }
 
 RED = { foreground: red }
+
+SECRET = { foreground: white }
 """
 
 
