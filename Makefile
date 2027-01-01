@@ -21,5 +21,8 @@ count:
 	@cloc main.py bezier_curve/*.py formatted_text_writer/*.py help_guide/*.py \
 		interactive_displays/*.py tkinter_text_renderer/*.py utils/*.py
 
+get_reqs: # get_requirements
+	@pipreqs --print .
 
-.PHONY: help_guide_writer commit push pull count
+
+.PHONY: help_guide_writer commit push pull count get_reqs
