@@ -74,25 +74,25 @@ def choose_what_to_return(
 ) -> None | str | list[str] | tuple[list[str], list[str]] | tuple[list[str], str] | tuple[list[str], list[str], str]:
     if return_errors and return_warnings and return_formatted_text:
         return (errors, warnings, formatted_text)
-    
+
     if return_errors and return_formatted_text:
         return (errors, formatted_text)
-    
+
     if return_errors and return_warnings:
         return (errors, warnings)
-    
+
     if return_warnings and return_formatted_text:
         return (warnings, formatted_text)
-    
+
     if return_errors:
         return errors
-    
+
     if return_warnings:
         return warnings
-    
+
     if return_formatted_text:
         return formatted_text
-    
+
     return
 
 
@@ -109,6 +109,7 @@ def tkinter_text_tag_formatter(
     return_errors: bool = False,
     return_warnings: bool = False,
     return_formatted_text: bool = False,
+    default_tag: str | None = None,
 ) -> None | str | list[str] | tuple[list[str], list[str]] | tuple[list[str], str] | tuple[list[str], list[str], str]:
     """
     Given a tk.Text object and some text, this will use tags to format the text given the formatting_tags dict\n
@@ -118,7 +119,10 @@ def tkinter_text_tag_formatter(
     show_errors_in_window and show_warnings_in_window both control whether or not tag errors/warnings get shown in a pop up window\n
     crash_on_error will make the program crash when it hits a tag error if true, and if false,
         it'll just write all the text without formatting\n
+    If a default tag is not None and it exists in the formatting_tags dictionary, it will make any non tagged text use that default tag
     """
+
+    use_default_tag = default_tag in formatting_tags
 
     text_area_state = text_area.cget("state")
     text_area.config(state="normal")
@@ -153,10 +157,18 @@ def tkinter_text_tag_formatter(
         for tag in formatting_tags:
             activate_idxs = find_all_occurrences(tagged_text, OPENING_TAG.format(tag))
             for idx in activate_idxs:
+                if tag == default_tag:
+                    formatting_error_tags.append("Default tag cannot be used as an actual tag!")
+                    break
+
                 tag_start_end_locs[idx] = (tag, "activate")
 
             deactivate_idxs = find_all_occurrences(tagged_text, CLOSING_TAG.format(tag))
             for idx in deactivate_idxs:
+                if tag == default_tag:
+                    formatting_error_tags.append("Default tag cannot be used as an actual tag!")
+                    break
+
                 tag_start_end_locs[idx] = (tag, "deactivate")
 
             if len(activate_idxs) > len(deactivate_idxs):
@@ -213,11 +225,17 @@ def tkinter_text_tag_formatter(
     full_txt_buffer = []
     while idx < len(tagged_text):
         if idx in tag_start_end_locs:
+            if use_default_tag:
+                tag_states[default_tag] = 1 if sum(tag_states.values()) == 0 else 0
+
             joined_txt_buffer = "".join(txt_buffer)
             text_area.insert(tk.END, joined_txt_buffer, [tag for tag in formatting_tags if tag_states[tag] == 1])
             full_txt_buffer.append(joined_txt_buffer)
             txt_buffer = []
             current_tag = tag_start_end_locs[idx][0]
+
+            if use_default_tag:
+                tag_states[default_tag] = 0
 
             if tag_start_end_locs[idx][1] == "activate":
                 tag_states[current_tag] = 1
@@ -251,6 +269,9 @@ def tkinter_text_tag_formatter(
             )
 
         print("\n".join(tag_warnings), file=sys.stderr)
+
+    if use_default_tag:
+        tag_states[default_tag] = 1 if sum(tag_states.values()) == 0 else 0
 
     joined_txt_buffer = "".join(txt_buffer)
     text_area.insert(tk.END, joined_txt_buffer, [tag for tag in formatting_tags if tag_states[tag] == 1])

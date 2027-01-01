@@ -43,6 +43,10 @@ Formatting tags are useful because they let you customize almost any property of
 To format text with a formatting tag, you need to use the opening and closing tag. So if you had a tag to turn text red named "RED", you'd write the text like this:
 non red text [RED]your red text here[RED/] non red text
 
+There's also a special tag that formats any non tagged text, acting as a default tag. It's called "DEFAULT_TAG" and can be setup to change the default font, font size, font color, background color, etc.
+Like every other tag, it can change almost any property and it's special since it makes the formatting set the default (affects non tagged text)
+However, this special tag cannot be used as a regular tag with the opening and closing notation. It's a reserved name for the entire document
+
 There are 4 buttons at the top of the window which say "Clear tags", "Update preview", "Convert tags and copy", "Copy tag text", and "Load preset tags"
 1. Pressing "Clear tags" clears all the tags in the window, essentially allowing you to restart clean when writing tags.
 2. Pressing "Update preview" forces an update on the update window. This is because the tags window doesn't constantly update the preview with changes since you might not be finished with writing a tag.

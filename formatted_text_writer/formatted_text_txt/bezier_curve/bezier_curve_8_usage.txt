@@ -1,16 +1,39 @@
-TEXT_CONTENT_OF_bezier_curve_9_usage.txt:
+TEXT_CONTENT_OF_bezier_curve_8_usage.txt:
 """
-
-"""
-
-
-TAG_CONTENT_OF_bezier_curve_9_usage.txt:
-"""
+[H1]Usage[H1/]
 
 """
 
 
-CODE_CONTENT_OF_bezier_curve_9_usage.txt:
+TAG_CONTENT_OF_bezier_curve_8_usage.txt:
+"""
+SUBSCRIPT = {
+font: (Arial, 8),
+offset: -3,
+}
+
+H1 = { font: (Arial, 15, bold) }
+
+H2 = { font: (Arial, 13, bold) }
+
+HYPERLINK = {
+foreground: blue,
+underline: True,
+}
+
+UNDERLINE = { underline: True }
+
+STRIKETHROUGH = { overstrike: True }
+
+BOLD = { font: (Arial, 11, bold) }
+
+ITALIC = { font: (Arial, 11, italic) }
+
+RED = { foreground: red }
+"""
+
+
+CODE_CONTENT_OF_bezier_curve_8_usage.txt:
 """
 
 """

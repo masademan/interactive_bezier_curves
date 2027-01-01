@@ -7,8 +7,8 @@ from fractions import Fraction
 from utils.utils import run_funcs
 from typing import Callable, Literal
 from help_guide.help_guide import HELP_SECTIONS
-from tkinter_text_renderer.tkinter_text_renderer import clear_text_area
 from bezier_curve.bezier_curve import get_bezier_curve_points
+from tkinter_text_renderer.tkinter_text_renderer import clear_text_area
 from interactive_displays.interactive_help_menu import show_help_guide_in_window
 from interactive_displays.interactive_control_point_pos import show_control_point_pos_in_window
 from interactive_displays.text_popup_window import (
