@@ -24,5 +24,8 @@ count:
 get_reqs: # get_requirements
 	@pipreqs --print .
 
+compile:
+	@pyinstaller --windowed --onefile --icon=icon.png --add-data="icon.ico;." main.py
 
-.PHONY: help_guide_writer commit push pull count get_reqs
+
+.PHONY: help_guide_writer commit push pull count get_reqs compile

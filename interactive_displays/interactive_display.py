@@ -1,12 +1,13 @@
+import sys
 import random
 import numpy as np
 import tkinter as tk
 from tkinter.font import Font
 from tkinter import messagebox
 from fractions import Fraction
-from utils.utils import run_funcs
 from typing import Callable, Literal
 from help_guide.help_guide import HELP_SECTIONS
+from utils.utils import run_funcs, resource_path
 from bezier_curve.bezier_curve import get_bezier_curve_points
 from tkinter_text_renderer.tkinter_text_renderer import clear_text_area
 from interactive_displays.interactive_help_menu import show_help_guide_in_window
@@ -1204,6 +1205,14 @@ class BezierGUI:
         window.focus_force()
 
     def run_gui(self) -> None:
+        # Set icon
+        if sys.platform == "win32":
+            self.root.iconbitmap(resource_path("icon.ico"))
+        else:
+            icon = tk.PhotoImage(file=resource_path("icon.png"))
+            self.root.iconphoto(True, icon)
+
+        # Run app
         self.root.mainloop()
 
     def quit_help_window(self, _event=None) -> None:
