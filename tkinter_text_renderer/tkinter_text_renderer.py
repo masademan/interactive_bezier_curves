@@ -214,6 +214,8 @@ def tkinter_text_tag_formatter(
                 formatting_error_tags, warnings, formatted_text, return_errors, return_warnings, return_formatted_text
             )
 
+    text_area.tag_delete(*formatting_tags.keys())
+        
     for tag, tag_config in formatting_tags.items():
         text_area.tag_config(tag, **tag_config)
 
